@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Transacción Bancaria - La PEOR UX/UI Posible</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial Black', cursive, sans-serif;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff);
+            background-size: 400% 400%;
+            animation: gradientAnimation 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background: repeating-linear-gradient(
+                45deg,
+                #ff006e,
+                #ff006e 10px,
+                #8338ec 10px,
+                #8338ec 20px
+            );
+            border: 10px dashed #00ff00;
+            border-radius: 2px;
+            padding: 30px;
+            box-shadow: 
+                10px 10px 0 #ff006e,
+                20px 20px 0 #8338ec,
+                30px 30px 0 #3a86ff,
+                -10px -10px 0 #ffbe0b;
+            position: relative;
+            transform: rotate(-1deg);
+        }
+
+        .container::before {
+            content: "⚠️ ADVERTENCIA ⚠️ ESTA ES LA PEOR UX DEL MUNDO ⚠️";
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-15deg);
+            background: #ffff00;
+            color: #ff0000;
+            padding: 10px 20px;
+            font-weight: bold;
+            font-size: 14px;
+            border: 3px solid #ff0000;
+            text-shadow: 2px 2px 0 #ff00ff;
+            animation: blink 1s infinite;
+            z-index: 10;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0.3; }
+        }
+
+        h1 {
+            color: #00ff00;
+            text-shadow: 
+                2px 2px 0 #ff0000,
+                4px 4px 0 #0000ff,
+                6px 6px 0 #ffff00;
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 20px;
+            transform: skewX(-10deg);
+            letter-spacing: 3px;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            transform: rotate(2deg);
+        }
+
+        .step {
+            width: 20%;
+            height: 60px;
+            background: linear-gradient(135deg, #ff006e 0%, #8338ec 100%);
+            border: 4px solid #00ff00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #ffff00;
+            font-size: 2em;
+            text-shadow: 2px 2px #000;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 20px #ff00ff;
+            position: relative;
+        }
+
+        .step.active {
+            transform: scale(1.3) rotate(360deg);
+            background: #ffff00;
+            color: #ff0000;
+            box-shadow: 0 0 40px #00ff00, 0 0 60px #ff00ff;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1.3); }
+            50% { transform: scale(1.4); }
+        }
+
+        .step.completed {
+            background: #00ff00;
+            color: #ff0000;
+            font-weight: bold;
+            text-shadow: 2px 2px #ffff00;
+        }
+
+        .step-line {
+            position: absolute;
+            height: 4px;
+            background: #00ff00;
+            top: 50%;
+            left: -40%;
+            width: 150%;
+            transform: translateY(-50%);
+            z-index: -1;
+        }
+
+        .form-content {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border: 5px dotted #00ffff;
+            border-radius: 0;
+            margin-bottom: 20px;
+            transform: rotate(-2deg);
+            backdrop-filter: blur(5px);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            animation: wiggle 2s infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffff00;
+            font-weight: bold;
+            font-size: 1.1em;
+            text-shadow: 2px 2px #ff0000;
+            background: linear-gradient(90deg, #ff006e, #8338ec, #3a86ff);
+            padding: 8px;
+            border-radius: 0;
+            transform: skewX(-15deg);
+            letter-spacing: 2px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 5px solid #ff00ff;
+            border-radius: 50px;
+            font-family: 'Courier New', monospace;
+            font-size: 1em;
+            background: #000;
+            color: #00ff00;
+            box-shadow: 
+                inset 0 0 10px #ff00ff,
+                0 0 20px #8338ec;
+            transition: all 0.3s;
+            text-shadow: 1px 1px #ff00ff;
+            transform: rotate(1deg);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #ffff00;
+            box-shadow: 
+                inset 0 0 20px #00ff00,
+                0 0 30px #ffff00,
+                0 0 50px #ff00ff;
+            transform: rotate(-2deg) scale(1.02);
+            background: #001a00;
+        }
+
+        input::placeholder {
+            color: #ff0000;
+            text-shadow: 1px 1px #ffff00;
+        }
+
+        .error-message {
+            color: #ffff00;
+            background: #ff0000;
+            padding: 12px;
+            margin-top: 8px;
+            border-left: 5px solid #ffff00;
+            transform: rotate(-3deg);
+            font-weight: bold;
+            text-shadow: 1px 1px #000;
+            display: none;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0) rotate(-3deg); }
+            25% { transform: translateX(-10px) rotate(-3deg); }
+            75% { transform: translateX(10px) rotate(-3deg); }
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: space-between;
+            margin-top: 30px;
+            transform: rotate(1deg);
+        }
+
+        button {
+            flex: 1;
+            padding: 18px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            border-radius: 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Impact', sans-serif;
+            text-shadow: 2px 2px #000;
+            transform: rotate(-5deg);
+            box-shadow: 0 8px 0 rgba(0,0,0,0.5);
+        }
+
+        button:hover {
+            transform: rotate(5deg) translateY(-5px);
+            box-shadow: 0 12px 0 rgba(0,0,0,0.5);
+        }
+
+        button:active {
+            transform: rotate(-5deg) translateY(0px);
+            box-shadow: 0 2px 0 rgba(0,0,0,0.5);
+        }
+
+        .btn-anterior {
+            background: linear-gradient(135deg, #ff006e, #8338ec);
+            color: #00ff00;
+            border: 4px dashed #00ff00;
+        }
+
+        .btn-siguiente {
+            background: linear-gradient(135deg, #3a86ff, #8338ec);
+            color: #ffff00;
+            border: 4px dashed #ffff00;
+        }
+
+        .btn-enviar {
+            width: 100%;
+            background: linear-gradient(45deg, #00ff00, #ffff00, #00ff00);
+            color: #ff0000;
+            border: 5px solid #ff0000;
+            box-shadow: 
+                0 8px 0 #8338ec,
+                0 0 30px #00ff00;
+        }
+
+        .btn-enviar:hover {
+            box-shadow: 
+                0 12px 0 #8338ec,
+                0 0 50px #ffff00;
+        }
+
+        .summary-container {
+            background: linear-gradient(45deg, #ffff00, #00ffff);
+            border: 5px solid #ff0000;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 0;
+            transform: rotate(-2deg);
+        }
+
+        .summary-title {
+            color: #ff0000;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px #ffff00;
+            text-transform: uppercase;
+        }
+
+        .summary-item {
+            color: #8338ec;
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(255,255,255,0.3);
+            border-left: 4px solid #ff0000;
+            transform: skewX(-5deg);
+            font-weight: bold;
+        }
+
+        .success-message {
+            background: linear-gradient(45deg, #00ff00, #ffff00);
+            border: 5px solid #ff0000;
+            padding: 30px;
+            text-align: center;
+            border-radius: 0;
+            display: none;
+            animation: scaleIn 0.5s;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0) rotate(-45deg);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-message h2 {
+            color: #ff0000;
+            font-size: 2.5em;
+            text-shadow: 3px 3px #ffff00;
+            margin-bottom: 20px;
+        }
+
+        .success-message p {
+            color: #8338ec;
+            font-size: 1.2em;
+            font-weight: bold;
+            text-shadow: 2px 2px #ffff00;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            animation: fall 3s linear;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .warning-box {
+            background: #ff0000;
+            color: #ffff00;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 4px dashed #ffff00;
+            font-weight: bold;
+            transform: rotate(2deg);
+            animation: blink 1s infinite;
+            text-align: center;
+            text-shadow: 2px 2px #000;
+            font-size: 1.1em;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            color: #ffff00;
+            text-decoration: underline dashed #ff00ff;
+            cursor: help;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: #ff00ff;
+            color: #ffff00;
+            text-align: center;
+            border-radius: 0;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            border: 3px solid #00ff00;
+            font-size: 0.8em;
+            font-weight: bold;
+            transform: rotate(-10deg);
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .step {
+                height: 40px;
+                font-size: 1.2em;
+            }
+            
+            button {
+                font-size: 1em;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💸 TRANSACCIÓN BANCARIA 💸</h1>
+        
+        <div class="step-indicator">
+            <div class="step-line"></div>
+            <div class="step active" data-step="1">1</div>
+            <div class="step" data-step="2">2</div>
+            <div class="step" data-step="3">3</div>
+            <div class="step" data-step="4">4</div>
+            <div class="step" data-step="5">5</div>
+        </div>
+
+        <div class="form-content">
+            <div class="warning-box">
+                ⚡ ESTE FORMULARIO TIENE LA PEOR EXPERIENCIA DE USUARIO POSIBLE ⚡
+            </div>
+
+            <!-- PASO 1: INFORMACIÓN PERSONAL -->
+            <div id="step1" class="step-form">
+                <h2 style="color: #00ff00; text-shadow: 2px 2px #ff0000; font-size: 1.8em; margin-bottom: 20px;">
+                    PASO 1: DATOS PERSONALES (PERO EN ORDEN RARO)
+                </h2>
+
+                <div class="form-group">
+                    <label for="apellido">Apellido (¿POR QUÉ PRIMERO?) 🤔</label>
+                    <input type="text" id="apellido" placeholder="Escriba su apellido aquí aunque sea el primero..." minlength="2" maxlength="50">
+                    <div class="error-message" id="error-apellido"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="nombre">Nombre (Segundo, ¿tiene sentido?) 😕</label>
+                    <input type="text" id="nombre" placeholder="Su nombre va acá... medio raro..." minlength="2" maxlength="50">
+                    <div class="error-message" id="error-nombre"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">
+                        Correo 
+                        <span class="tooltip">❓
+                            <span class="tooltiptext">¿Será para phishing? ¡JAJAJA!</span>
+                        </span>
+                    </label>
+                    <input type="email" id="email" placeholder="correo@algo-raro-aqui.com">
+                    <div class="error-message" id="error-email"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="edad">Edad (¿Necesario para transferencias? 🤷)</label>
+                    <input type="number" id="edad" placeholder="18-120" min="18" max="120">
+                    <div class="error-message" id="error-edad"></div>
+                </div>
+            </div>
+
+            <!-- PASO 2: INFORMACIÓN DE CUENTA ORIGEN -->
+            <div id="step2" class="step-form hidden">
+                <h2 style="color: #ffff00; text-shadow: 2px 2px #8338ec; font-size: 1.8em; margin-bottom: 20px;">
+                    PASO 2: CUENTA DE ORIGEN (¡CUIDADO!)
+                </h2>
+
+                <div class="warning-box" style="animation: none;">
+                    🔴 Los números de cuenta deben ser exactamente como aparecen en su tarjeta (¡pero invertidos mentalmente!)
+                </div>
+
+                <div class="form-group">
+                    <label for="numCuenta">Número de Cuenta (16-20 dígitos, o más? 🎲)</label>
+                    <input type="text" id="numCuenta" placeholder="1234567890123456789012..." minlength="16">
+                    <div class="error-message" id="error-numCuenta"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="banco">Banco Origen</label>
+                    <select id="banco" style="cursor: not-allowed; opacity: 0.6;">
+                        <option value="">-- Seleccione un banco (si es que carga) --</option>
+                        <option value="banco1">Banco del Caos</option>
+                        <option value="banco2">Banco Confusión S.A.</option>
+                        <option value="banco3">Banco Pérdida Total</option>
+                        <option value="banco4">Banco ¿Existe?</option>
+                    </select>
+                    <div class="error-message" id="error-banco"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="saldo">Saldo Disponible (Lectura: Lee esto de abajo para arriba 📖)</label>
+                    <input type="text" id="saldo" placeholder="$0.00" disabled style="cursor: not-allowed;">
+                </div>
+
+                <div class="form-group">
+                    <label for="pin">PIN de Seguridad (4 dígitos, pero ¿se ven?) 👁️</label>
+                    <input type="password" id="pin" placeholder="••••" maxlength="4" style="letter-spacing: 10px;">
+                    <div class="error-message" id="error-pin"></div>
+                </div>
+            </div>
+
+            <!-- PASO 3: INFORMACIÓN DEL BENEFICIARIO -->
+            <div id="step3" class="step-form hidden">
+                <h2 style="color: #ff006e; text-shadow: 2px 2px #ffff00; font-size: 1.8em; margin-bottom: 20px;">
+                    PASO 3: ¿QUIÉN RECIBE? (PERO CON PASOS RAROS)
+                </h2>
+
+                <div class="form-group">
+                    <label for="tipoIdentificacion">Tipo de Identificación del Beneficiario</label>
+                    <select id="tipoIdentificacion">
+                        <option value="">-- Seleccione tipo --</option>
+                        <option value="cedula">Cédula de Ciudadanía</option>
+                        <option value="pasaporte">Pasaporte</option>
+                        <option value="nit">NIT</option>
+                        <option value="otro">Otro (¿Cuál?)</option>
+                    </select>
+                    <div class="error-message" id="error-tipoIdentificacion"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="identBeneficiario">Número de Identificación (Todo junto, sin espacios, ¡o explota!) 💥</label>
+                    <input type="text" id="identBeneficiario" placeholder="123456789" maxlength="20">
+                    <div class="error-message" id="error-identBeneficiario"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="nomBeneficiario">Nombre del Beneficiario (¿Será correcto? Nunca se sabe 🎭)</label>
+                    <input type="text" id="nomBeneficiario" placeholder="Nombre completo" minlength="3">
+                    <div class="error-message" id="error-nomBeneficiario"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="cuentaBeneficiario">Cuenta del Beneficiario (Estructura desconocida 🔍)</label>
+                    <input type="text" id="cuentaBeneficiario" placeholder="¿20 dígitos? ¿30? ¿Quién sabe?" minlength="16">
+                    <div class="error-message" id="error-cuentaBeneficiario"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bancoBeneficiario">Banco del Beneficiario</label>
+                    <select id="bancoBeneficiario">
+                        <option value="">-- Seleccione banco (puede que no esté) --</option>
+                        <option value="bancoB1">Banco Remoto Lejano</option>
+                        <option value="bancoB2">Banco Desconocido</option>
+                        <option value="bancoB3">Banco Aleatorio</option>
+                        <option value="bancoB4">Banco Misterio</option>
+                    </select>
+                    <div class="error-message" id="error-bancoBeneficiario"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="concepto">Concepto de Transferencia (Bien vago: "dinero" no sirve 🙅)</label>
+                    <textarea id="concepto" placeholder="Describa la razón de la transferencia aquí, pero sea específico... o no..." rows="3" minlength="5"></textarea>
+                    <div class="error-message" id="error-concepto"></div>
+                </div>
+            </div>
+
+            <!-- PASO 4: MONTO Y DETALLES -->
+            <div id="step4" class="step-form hidden">
+                <h2 style="color: #00ffff; text-shadow: 2px 2px #ff0000; font-size: 1.8em; margin-bottom: 20px;">
+                    PASO 4: ¿CUÁNTO DINERO? (LOS NÚMEROS SON ILEGIBLES)
+                </h2>
+
+                <div class="form-group">
+                    <label for="monto" style="font-size: 2em; background: linear-gradient(90deg, #ff00ff, #ffff00, #00ff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        MONTO A TRANSFERIR $$$
+                    </label>
+                    <input type="number" id="monto" placeholder="0.00" min="0.01" step="0.01" style="font-size: 1.5em; letter-spacing: 3px;">
+                    <div class="error-message" id="error-monto"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="comision">Comisión Bancaria (Se calcula... ¿mágicamente?) ✨</label>
+                    <input type="text" id="comision" placeholder="Se calculará al finalizar" disabled style="cursor: not-allowed;">
+                </div>
+
+                <div class="form-group">
+                    <label for="impuesto">Impuesto por Transacción Internacional (¿Lo hay?) ❓</label>
+                    <input type="text" id="impuesto" placeholder="Se calculará al finalizar" disabled style="cursor: not-allowed;">
+                </div>
+
+                <div class="form-group">
+                    <label for="total">Total Final (¿Es correcto? Quién sabe 🤷)</label>
+                    <input type="text" id="total" placeholder="$0.00" disabled style="cursor: not-allowed; font-weight: bold; color: #ffff00;">
+                </div>
+
+                <div class="form-group">
+                    <label for="velocidad">Velocidad de Transacción</label>
+                    <select id="velocidad">
+                        <option value="normal">Normal (2-5 días, tal vez)</option>
+                        <option value="rapida">Rápida (+2% comisión)</option>
+                        <option value="instantanea">Instantánea (¡Que Dios ayude!) (+5% comisión)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- PASO 5: CONFIRMACIÓN Y VERIFICACIÓN -->
+            <div id="step5" class="step-form hidden">
+                <h2 style="color: #00ff00; text-shadow: 2px 2px #ff00ff; font-size: 1.8em; margin-bottom: 20px;">
+                    PASO 5: CONFIRME LOS DATOS (PERO ESTÁN TODOS REVUELTOS)
+                </h2>
+
+                <div class="summary-container">
+                    <div class="summary-title">RESUMEN DE LA TRANSACCIÓN</div>
+                    <div class="summary-item"><strong>Remitente:</strong> <span id="sumNombre"></span> <span id="sumApellido"></span></div>
+                    <div class="summary-item"><strong>Email:</strong> <span id="sumEmail"></span></div>
+                    <div class="summary-item"><strong>Cuenta Origen:</strong> <span id="sumNumCuenta" style="font-family: monospace; letter-spacing: 2px;"></span></div>
+                    <div class="summary-item"><strong>Beneficiario:</strong> <span id="sumNomBeneficiario"></span></div>
+                    <div class="summary-item"><strong>Cuenta Destino:</strong> <span id="sumCuentaBeneficiario" style="font-family: monospace; letter-spacing: 2px;"></span></div>
+                    <div class="summary-item"><strong>Concepto:</strong> <span id="sumConcepto"></span></div>
+                    <div class="summary-item"><strong>Monto Base:</strong> <span id="sumMonto"></span></div>
+                    <div class="summary-item"><strong>Comisión:</strong> <span id="sumComision"></span></div>
+                    <div class="summary-item"><strong>Impuesto:</strong> <span id="sumImpuesto"></span></div>
+                    <div class="summary-item" style="background: linear-gradient(90deg, #ffff00, #ff00ff); color: #000; font-size: 1.2em; font-weight: bold;">
+                        <strong>TOTAL FINAL:</strong> <span id="sumTotal"></span>
+                    </div>
+                    <div class="summary-item"><strong>Velocidad:</strong> <span id="sumVelocidad"></span></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="codigoVerificacion">Código de Verificación (Se envió... ¿a dónde?) 📬</label>
+                    <input type="text" id="codigoVerificacion" placeholder="Ingrese el código de 6 dígitos" maxlength="6">
+                    <div class="error-message" id="error-codigoVerificacion"></div>
+                </div>
+
+                <div class="form-group" style="animation: none;">
+                    <label style="display: flex; align-items: center; gap: 15px; background: none; padding: 0; transform: none;">
+                        <input type="checkbox" id="terminos" style="width: 30px; height: 30px; cursor: pointer; accent-color: #ff00ff; border: 3px solid #00ff00;">
+                        <span style="color: #ffff00; text-shadow: 2px 2px #ff0000; font-weight: bold;">
+                            Acepto que no sé qué estoy aceptando 🤡
+                        </span>
+                    </label>
+                    <div class="error-message" id="error-terminos"></div>
+                </div>
+            </div>
+
+            <!-- MENSAJE DE ÉXITO -->
+            <div id="successMessage" class="success-message">
+                <h2>¡🎉 ¡ÉXITO! ¡PROBABLEMENTE! 🎉</h2>
+                <p>Su transacción ha sido procesada (esperemos que con el beneficiario correcto 😅)</p>
+                <p style="margin-top: 20px; font-size: 0.9em;">Referencia: <span id="referenceNumber" style="color: #ff0000; font-family: monospace;"></span></p>
+                <p style="margin-top: 15px; color: #ff0000; animation: blink 1s infinite;">
+                    ⚠️ El dinero será enviado en 2-5 días hábiles (¡O NUNCA!)
+                </p>
+            </div>
+        </div>
+
+        <!-- BOTONES DE NAVEGACIÓN -->
+        <div id="buttonGroup" class="button-group">
+            <button id="btnAnterior" class="btn-anterior hidden" onclick="pasoAnterior()">
+                ← ATRÁS (Si quieres)
+            </button>
+            <button id="btnSiguiente" class="btn-siguiente" onclick="pasoSiguiente()">
+                ADELANTE →
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Estado del formulario
+        let pasoActual = 1;
+        const totalPasos = 5;
+
+        // Función para cambiar de paso
+        function irAlPaso(paso) {
+            // Validar el paso actual antes de cambiar
+            if (paso > pasoActual && !validarPaso(pasoActual)) {
+                return;
+            }
+
+            // Ocultar todos los pasos
+            document.querySelectorAll('.step-form').forEach(el => {
+                el.classList.add('hidden');
+            });
+
+            // Mostrar el paso seleccionado
+            document.getElementById(`step${paso}`).classList.remove('hidden');
+
+            // Actualizar indicadores
+            document.querySelectorAll('.step').forEach((el, index) => {
+                const stepNum = index + 1;
+                el.classList.remove('active', 'completed');
+                
+                if (stepNum === paso) {
+                    el.classList.add('active');
+                } else if (stepNum < paso) {
+                    el.classList.add('completed');
+                }
+            });
+
+            // Actualizar botones
+            const btnAnterior = document.getElementById('btnAnterior');
+            const btnSiguiente = document.getElementById('btnSiguiente');
+
+            if (paso === 1) {
+                btnAnterior.classList.add('hidden');
+            } else {
+                btnAnterior.classList.remove('hidden');
+            }
+
+            if (paso === totalPasos) {
+                btnSiguiente.textContent = '🚀 ENVIAR TRANSACCIÓN 🚀';
+                btnSiguiente.classList.remove('btn-siguiente');
+                btnSiguiente.classList.add('btn-enviar');
+                btnSiguiente.onclick = enviarTransaccion;
+            } else {
+                btnSiguiente.textContent = 'ADELANTE ���';
+                btnSiguiente.classList.remove('btn-enviar');
+                btnSiguiente.classList.add('btn-siguiente');
+                btnSiguiente.onclick = pasoSiguiente;
+            }
+
+            pasoActual = paso;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function pasoSiguiente() {
+            if (pasoActual < totalPasos) {
+                irAlPaso(pasoActual + 1);
+            }
+        }
+
+        function pasoAnterior() {
+            if (pasoActual > 1) {
+                irAlPaso(pasoActual - 1);
+            }
+        }
+
+        // Validación de campos
+        function validarCampo(id, minLength = 2, esEmail = false, esNumero = false) {
+            const campo = document.getElementById(id);
+            const valor = campo.value.trim();
+            const errorEl = document.getElementById(`error-${id}`);
+
+            let valido = true;
+            let mensaje = '';
+
+            if (esEmail) {
+                const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!regexEmail.test(valor)) {
+                    valido = false;
+                    mensaje = '¡Email inválido! (O eso parece)';
+                }
+            } else if (esNumero) {
+                if (isNaN(valor) || valor === '') {
+                    valido = false;
+                    mensaje = '¡Debe ser un número!';
+                }
+            } else if (valor.length < minLength) {
+                valido = false;
+                mensaje = `Mínimo ${minLength} caracteres requeridos (pero podría aceptar más)`;
+            }
+
+            if (!valido) {
+                errorEl.textContent = mensaje;
+                errorEl.classList.add('show');
+            } else {
+                errorEl.classList.remove('show');
+            }
+
+            return valido;
+        }
+
+        // Validación por pasos
+        function validarPaso(paso) {
+            let esValido = true;
+
+            if (paso === 1) {
+                esValido &= validarCampo('apellido', 2);
+                esValido &= validarCampo('nombre', 2);
+                esValido &= validarCampo('email', 0, true);
+                esValido &= validarCampo('edad', 0, false, true);
+            } else if (paso === 2) {
+                esValido &= validarCampo('numCuenta', 16);
+                
+                const banco = document.getElementById('banco').value;
+                if (!banco) {
+                    document.getElementById('error-banco').textContent = '¡Seleccione un banco!';
+                    document.getElementById('error-banco').classList.add('show');
+                    esValido = false;
+                } else {
+                    document.getElementById('error-banco').classList.remove('show');
+                }
+
+                const pin = document.getElementById('pin').value;
+                if (pin.length !== 4 || isNaN(pin)) {
+                    document.getElementById('error-pin').textContent = '¡PIN debe ser 4 dígitos!';
+                    document.getElementById('error-pin').classList.add('show');
+                    esValido = false;
+                } else {
+                    document.getElementById('error-pin').classList.remove('show');
+                }
+            } else if (paso === 3) {
+                const tipoId = document.getElementById('tipoIdentificacion').value;
+                if (!tipoId) {
+                    document.getElementById('error-tipoIdentificacion').textContent = '¡Seleccione tipo!';
+                    document.getElementById('error-tipoIdentificacion').classList.add('show');
+                    esValido = false;
+                } else {
+                    document.getElementById('error-tipoIdentificacion').classList.remove('show');
+                }
+
+                esValido &= validarCampo('identBeneficiario', 5, false, true);
+                esValido &= validarCampo('nomBeneficiario', 3);
+                esValido &= validarCampo('cuentaBeneficiario', 16);
+
+                const bancoBenef = document.getElementById('bancoBeneficiario').value;
+                if (!bancoBenef) {
+                    document.getElementById('error-bancoBeneficiario').textContent = '¡Seleccione banco!';
+                    document.getElementById('error-bancoBeneficiario').classList.add('show');
+                    esValido = false;
+                } else {
+                    document.getElementById('error-bancoBeneficiario').classList.remove('show');
+                }
+
+                esValido &= validarCampo('concepto', 5);
+            } else if (paso === 4) {
+                const monto = parseFloat(document.getElementById('monto').value);
+                if (isNaN(monto) || monto <= 0) {
+                    document.getElementById('error-monto').textContent = '¡Monto inválido!';
+                    document.getElementById('error-monto').classList.add('show');
+                    esValido = false;
+                } else {
+                    document.getElementById('error-monto').classList.remove('show');
+                }
+                calcularTotales();
+            } else if (paso === 5) {
+                const codigo = document.getElementById('codigoVerificacion').value;
+                if (codigo.length !== 6 || isNaN(codigo)) {
+                    document.getElementById('error-codigoVerificacion').textContent = '¡Código debe ser 6 dígitos!';
+                    document.getElementById('error-codigoVerificacion').classList.add('show');
+                    esValido = false;
+                } else {
+                    document.getElementById('error-codigoVerificacion').classList.remove('show');
+                }
+
+                if (!document.getElementById('terminos').checked) {
+                    document.getElementById('error-terminos').textContent = '¡Debe aceptar los términos!';
+                    document.getElementById('error-terminos').classList.add('show');
+                    esValido = false;
+                } else {
+                    document.getElementById('error-terminos').classList.remove('show');
+                }
+            }
+
+            return esValido;
+        }
+
+        // Calcular totales
+        function calcularTotales() {
+            const monto = parseFloat(document.getElementById('monto').value) || 0;
+            const velocidad = document.getElementById('velocidad').value;
+            
+            let comision = monto * 0.03; // 3% comisión base
+            let impuesto = 0;
+
+            if (velocidad === 'rapida') {
+                comision *= 1.02;
+            } else if (velocidad === 'instantanea') {
+                comision *= 1.05;
+                impuesto = monto * 0.02;
+            }
+
+            const total = monto + comision + impuesto;
+
+            document.getElementById('comision').value = `$${comision.toFixed(2)}`;
+            document.getElementById('impuesto').value = `$${impuesto.toFixed(2)}`;
+            document.getElementById('total').value = `$${total.toFixed(2)}`;
+        }
+
+        // Actualizar resumen
+        function actualizarResumen() {
+            document.getElementById('sumApellido').textContent = document.getElementById('apellido').value;
+            document.getElementById('sumNombre').textContent = document.getElementById('nombre').value;
+            document.getElementById('sumEmail').textContent = document.getElementById('email').value;
+            document.getElementById('sumNumCuenta').textContent = document.getElementById('numCuenta').value;
+            document.getElementById('sumNomBeneficiario').textContent = document.getElementById('nomBeneficiario').value;
+            document.getElementById('sumCuentaBeneficiario').textContent = document.getElementById('cuentaBeneficiario').value;
+            document.getElementById('sumConcepto').textContent = document.getElementById('concepto').value;
+            document.getElementById('sumMonto').textContent = `$${parseFloat(document.getElementById('monto').value).toFixed(2)}`;
+            document.getElementById('sumComision').textContent = document.getElementById('comision').value;
+            document.getElementById('sumImpuesto').textContent = document.getElementById('impuesto').value;
+            document.getElementById('sumTotal').textContent = document.getElementById('total').value;
+            
+            const velocidadMap = {
+                'normal': 'Normal (2-5 días)',
+                'rapida': 'Rápida (24 horas)',
+                'instantanea': 'Instantánea (¿Magia?)'
+            };
+            document.getElementById('sumVelocidad').textContent = velocidadMap[document.getElementById('velocidad').value];
+        }
+
+        // Función para enviar
+        function enviarTransaccion() {
+            if (!validarPaso(5)) {
+                return;
+            }
+
+            actualizarResumen();
+
+            // Ocultar formulario
+            document.getElementById('buttonGroup').classList.add('hidden');
+            document.querySelectorAll('.step-form').forEach(el => el.classList.add('hidden'));
+
+            // Mostrar mensaje de éxito
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('show');
+
+            // Generar número de referencia
+            const referenceNumber = 'TX-' + Math.random().toString(36).substr(2, 9).toUpperCase() + '-' + new Date().getTime().toString().slice(-4);
+            document.getElementById('referenceNumber').textContent = referenceNumber;
+
+            // Crear confeti
+            crearConfeti();
+        }
+
+        // Crear animación de confeti
+        function crearConfeti() {
+            const colores = ['#ff006e', '#8338ec', '#3a86ff', '#ffbe0b', '#00ff00', '#00ffff', '#ffff00'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
+                confetti.style.width = Math.random() * 15 + 5 + 'px';
+                confetti.style.height = Math.random() * 15 + 5 + 'px';
+                confetti.style.animationDuration = Math.random() * 2 + 2 + 's';
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        // Event listeners
+        document.getElementById('monto').addEventListener('change', calcularTotales);
+        document.getElementById('velocidad').addEventListener('change', calcularTotales);
+
+        document.querySelectorAll('.step').forEach(step => {
+            step.addEventListener('click', function() {
+                const stepNum = parseInt(this.dataset.step);
+                if (stepNum <= pasoActual) {
+                    irAlPaso(stepNum);
+                }
+            });
+        });
+
+        // Inicializar
+        document.getElementById('saldo').value = '$' + (Math.random() * 100000 + 1000).toFixed(2);
+
+        // Generar código de verificación automático (para demo)
+        const codigoDemo = Math.floor(Math.random() * 900000 + 100000);
+        console.log('Código de verificación demo: ' + codigoDemo + ' (Ingrese este código en el paso 5)');
+    </script>
+</body>
+</html>
